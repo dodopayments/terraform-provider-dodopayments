@@ -16,7 +16,7 @@ Reads one product by its ID.
 resource "dodopayments_addon" "example" {
   currency     = "USD"
   name         = "example-addon"
-  price        = 100
+  price        = 1000
   tax_category = "digital_products"
 }
 
@@ -96,6 +96,8 @@ data "dodopayments_product" "example" {
 - `pricing_mode` (String) Pricing mode for localized pricing. NULL means base-only (no localized rules apply).
 - `product_collection_id` (String) The product collection ID this product belongs to, if any.
 - `product_id` (String) Unique identifier for the product.
+- `receipt_note` (String) The note that the receipt email and the receipt PDF of a purchase show for this
+product. `null` shows that the product has no note.
 - `tax_category` (String) Tax category associated with the product.
 - `updated_at` (String) Timestamp when the product was last updated.
 
