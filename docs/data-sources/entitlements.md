@@ -28,6 +28,12 @@ output "entitlements" {
 ### Optional
 
 - `integration_type` (String) Filter by integration type.
+- `locale` (String) Shows the translated name, description and unit of the catalog entities in this
+locale. The value must be a code from `GET /locales`, for example `fr`.
+A field with no translation, an unknown code, or no code shows the base text.
+
+Do not send a text from a localized response back in a create or update request.
+The base text then changes to the translated text.
 - `max_items` (Number) The maximum number of items to return. The default is 1000.
 
 ### Read-Only
@@ -102,3 +108,4 @@ Read-Only:
 - `file_id` (String) Identifier of the attached file. A JSON document. Use `jsonencode()` to set it.
 - `file_size` (String) Optional size of the file in bytes. A JSON document. Use `jsonencode()` to set it.
 - `filename` (String) Original filename of the attached file. A JSON document. Use `jsonencode()` to set it.
+- `source` (String) The type of the file. Use it to select the route that reads the file. A JSON document. Use `jsonencode()` to set it.

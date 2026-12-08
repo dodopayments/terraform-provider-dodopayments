@@ -18,7 +18,6 @@ Manages a product. The API does not delete this object. When Terraform destroys 
 resource "dodopayments_addon" "example" {
   currency     = "USD"
   name         = "example-addon"
-  price        = 100
   tax_category = "digital_products"
 }
 
@@ -91,6 +90,8 @@ resource "dodopayments_product" "example" {
 - `pricing_mode` (String) Pricing mode for localized pricing. When set, rules from
 /products/{id}/localized-prices apply at checkout. NULL means base-only
 (existing behavior).
+- `receipt_note` (String) The note that the receipt email and the receipt PDF of a purchase show for this
+product, 1 to 1000 characters, not only white space.
 
 ### Read-Only
 
