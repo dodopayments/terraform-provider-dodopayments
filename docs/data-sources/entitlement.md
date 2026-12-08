@@ -101,3 +101,4 @@ Read-Only:
 - `file_id` (String) Identifier of the attached file. A JSON document. Use `jsonencode()` to set it.
 - `file_size` (String) Optional size of the file in bytes. A JSON document. Use `jsonencode()` to set it.
 - `filename` (String) Original filename of the attached file. A JSON document. Use `jsonencode()` to set it.
+- `source` (String) The type of the file. Use it to select the route that reads the file. A JSON document. Use `jsonencode()` to set it.
