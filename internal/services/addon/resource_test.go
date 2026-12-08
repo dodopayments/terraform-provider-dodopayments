@@ -20,8 +20,8 @@ import (
 func TestAccAddon_basic(t *testing.T) {
 	suffix := sdkacctest.RandStringFromCharSet(8, sdkacctest.CharSetAlpha)
 	replacer := strings.NewReplacer("RANDOM", strings.ToUpper(suffix))
-	config := replacer.Replace("resource \"dodopayments_addon\" \"test\" {\n  currency     = \"USD\"\n  name         = \"tf-acc-RANDOM\"\n  price        = 100\n  tax_category = \"digital_products\"\n}\n\ndata \"dodopayments_addon\" \"test\" {\n  id = dodopayments_addon.test.id\n}\n\ndata \"dodopayments_addons\" \"test\" {\n  max_items  = 1\n  depends_on = [dodopayments_addon.test]\n}\n")
-	updateConfig := replacer.Replace("resource \"dodopayments_addon\" \"test\" {\n  currency     = \"USD\"\n  name         = \"tf-acc-RANDOM-updated\"\n  price        = 100\n  tax_category = \"digital_products\"\n}\n\ndata \"dodopayments_addon\" \"test\" {\n  id = dodopayments_addon.test.id\n}\n\ndata \"dodopayments_addons\" \"test\" {\n  max_items  = 1\n  depends_on = [dodopayments_addon.test]\n}\n")
+	config := replacer.Replace("resource \"dodopayments_addon\" \"test\" {\n  currency     = \"USD\"\n  name         = \"tf-acc-RANDOM\"\n  price        = 1000\n  tax_category = \"digital_products\"\n}\n\ndata \"dodopayments_addon\" \"test\" {\n  id = dodopayments_addon.test.id\n}\n\ndata \"dodopayments_addons\" \"test\" {\n  max_items  = 1\n  depends_on = [dodopayments_addon.test]\n}\n")
+	updateConfig := replacer.Replace("resource \"dodopayments_addon\" \"test\" {\n  currency     = \"USD\"\n  name         = \"tf-acc-RANDOM-updated\"\n  price        = 1000\n  tax_category = \"digital_products\"\n}\n\ndata \"dodopayments_addon\" \"test\" {\n  id = dodopayments_addon.test.id\n}\n\ndata \"dodopayments_addons\" \"test\" {\n  max_items  = 1\n  depends_on = [dodopayments_addon.test]\n}\n")
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { acctest.PreCheck(t) },
@@ -84,7 +84,7 @@ func TestAccAddon_query(t *testing.T) {
 		TerraformVersionChecks:   []tfversion.TerraformVersionCheck{tfversion.SkipBelow(tfversion.Version1_14_0)},
 		CheckDestroy:             acctest.CheckDestroy("dodopayments_addon", "addons/%s", []string{}, ""),
 		Steps: []resource.TestStep{
-			{Config: replacer.Replace("resource \"dodopayments_addon\" \"test\" {\n  currency     = \"USD\"\n  name         = \"tf-acc-RANDOM\"\n  price        = 100\n  tax_category = \"digital_products\"\n}\n\ndata \"dodopayments_addon\" \"test\" {\n  id = dodopayments_addon.test.id\n}\n\ndata \"dodopayments_addons\" \"test\" {\n  max_items  = 1\n  depends_on = [dodopayments_addon.test]\n}\n")},
+			{Config: replacer.Replace("resource \"dodopayments_addon\" \"test\" {\n  currency     = \"USD\"\n  name         = \"tf-acc-RANDOM\"\n  price        = 1000\n  tax_category = \"digital_products\"\n}\n\ndata \"dodopayments_addon\" \"test\" {\n  id = dodopayments_addon.test.id\n}\n\ndata \"dodopayments_addons\" \"test\" {\n  max_items  = 1\n  depends_on = [dodopayments_addon.test]\n}\n")},
 			{
 				Query:             true,
 				Config:            "provider \"dodopayments\" {}\n\nlist \"dodopayments_addon\" \"test\" {\n  provider = dodopayments\n}\n",

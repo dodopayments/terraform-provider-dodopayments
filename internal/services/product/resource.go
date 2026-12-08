@@ -33,8 +33,8 @@ var resourceSpec = &engine.ResourceSpec{
 	UpdateMethod:     "PATCH",
 	DeletePath:       "products/%s",
 	DeleteMethod:     "DELETE",
-	CreateFields:     []string{"addons", "brand_id", "credit_entitlements", "description", "entitlements", "metadata", "name", "price", "pricing_mode", "tax_category"},
-	UpdateFields:     []string{"addons", "brand_id", "credit_entitlements", "description", "entitlements", "metadata", "name", "price", "pricing_mode", "tax_category"},
+	CreateFields:     []string{"addons", "brand_id", "credit_entitlements", "description", "entitlements", "metadata", "name", "price", "pricing_mode", "receipt_note", "tax_category"},
+	UpdateFields:     []string{"addons", "brand_id", "credit_entitlements", "description", "entitlements", "metadata", "name", "price", "pricing_mode", "receipt_note", "tax_category"},
 	UpdateOnlyFields: []string{},
 	UpdateFull:       false,
 	Rules: engine.Rules{
@@ -497,6 +497,10 @@ var resourceSpec = &engine.ResourceSpec{
 				MarkdownDescription: "Unique identifier for the product.",
 				Computed:            true,
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+			},
+			"receipt_note": schema.StringAttribute{
+				MarkdownDescription: "The note that the receipt email and the receipt PDF of a purchase show for this\nproduct, 1 to 1000 characters, not only white space.",
+				Optional:            true,
 			},
 			"tax_category": schema.StringAttribute{
 				MarkdownDescription: "Tax category applied to this product.",
