@@ -16,7 +16,7 @@ Lists product localized prices.
 resource "dodopayments_addon" "example" {
   currency     = "USD"
   name         = "example-addon"
-  price        = 100
+  price        = 1000
   tax_category = "digital_products"
 }
 
