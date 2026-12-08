@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/identityschema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -30,8 +31,8 @@ var resourceSpec = &engine.ResourceSpec{
 	UpdateMethod:     "PATCH",
 	DeletePath:       "addons/%s",
 	DeleteMethod:     "DELETE",
-	CreateFields:     []string{"currency", "description", "name", "price", "tax_category"},
-	UpdateFields:     []string{"currency", "description", "image_id", "name", "price", "tax_category"},
+	CreateFields:     []string{"currency", "description", "max_quantity", "min_quantity", "name", "price", "price_tiers", "pricing_model", "tax_category"},
+	UpdateFields:     []string{"currency", "description", "image_id", "max_quantity", "min_quantity", "name", "price", "price_tiers", "pricing_model", "tax_category"},
 	UpdateOnlyFields: []string{"image_id"},
 	UpdateFull:       false,
 	Rules: engine.Rules{
@@ -95,13 +96,53 @@ var resourceSpec = &engine.ResourceSpec{
 				MarkdownDescription: "Addon image id after its uploaded to S3.\nPass `null` to remove the existing image, omit to keep it unchanged.",
 				Optional:            true,
 			},
+			"max_quantity": schema.Int64Attribute{
+				MarkdownDescription: "The maximum quantity of the addon for each unit of the product. It must be equal to or\nmore than `min_quantity`, and 1 or more. Omit it for no limit.",
+				Optional:            true,
+			},
+			"min_quantity": schema.Int64Attribute{
+				MarkdownDescription: "The minimum quantity of the addon for each unit of the product. A value of 1 or more\nmakes the addon required. The default is 0. If you remove this attribute from the configuration, the API keeps the last value.",
+				Optional:            true,
+				Computed:            true,
+				PlanModifiers:       []planmodifier.Int64{int64planmodifier.UseStateForUnknown()},
+			},
 			"name": schema.StringAttribute{
 				MarkdownDescription: "Name of the Addon.",
 				Required:            true,
 			},
 			"price": schema.Int64Attribute{
-				MarkdownDescription: "Amount of the addon.",
-				Required:            true,
+				MarkdownDescription: "The unit price of a flat addon. It is necessary for the flat pricing model. For the volume\nand graduated pricing models, the server stores the first tier price. If you remove this attribute from the configuration, the API keeps the last value.",
+				Optional:            true,
+				Computed:            true,
+				PlanModifiers:       []planmodifier.Int64{int64planmodifier.UseStateForUnknown(), priceFromTiers{}},
+			},
+			"price_tiers": schema.ListNestedAttribute{
+				MarkdownDescription: "The tiers of a volume or a graduated addon: 2 to 20 tiers. The first tier starts\nat 1. Each next tier starts at the max of the previous tier plus 1. Only the last\ntier has a null max. A volume tier needs a unit_price of 1 or more. A graduated\ntier can have a unit_price of 0, but not all tiers.",
+				Optional:            true,
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"max": schema.Int64Attribute{
+							MarkdownDescription: "The last quantity of the tier. Only the last tier has null, and it must have null. If you remove this attribute from the configuration, the API keeps the last value.",
+							Optional:            true,
+							Computed:            true,
+						},
+						"min": schema.Int64Attribute{
+							MarkdownDescription: "The first quantity of the tier. The first tier starts at 1.",
+							Required:            true,
+						},
+						"unit_price": schema.Int64Attribute{
+							MarkdownDescription: "The price of one unit in this tier, in the lowest unit of the add-on currency. It must\nbe 0 or more.",
+							Required:            true,
+						},
+					},
+				},
+			},
+			"pricing_model": schema.StringAttribute{
+				MarkdownDescription: "The pricing model of the addon. The default is `flat`. If you remove this attribute from the configuration, the API keeps the last value.",
+				Optional:            true,
+				Computed:            true,
+				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+				Validators:          []validator.String{stringvalidator.OneOf("flat", "volume", "graduated")},
 			},
 			"tax_category": schema.StringAttribute{
 				MarkdownDescription: "Tax category applied to this Addon.",

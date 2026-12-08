@@ -28,6 +28,12 @@ output "addons" {
 ### Optional
 
 - `archived` (Boolean) List archived addons. The default is false.
+- `locale` (String) Shows the translated name, description and unit of the catalog entities in this
+locale. The value must be a code from `GET /locales`, for example `fr`.
+A field with no translation, an unknown code, or no code shows the base text.
+
+Do not send a text from a localized response back in a create or update request.
+The base text then changes to the translated text.
 - `max_items` (Number) The maximum number of items to return. The default is 1000.
 
 ### Read-Only
@@ -45,7 +51,23 @@ Read-Only:
 - `description` (String) Optional description of the Addon.
 - `id` (String) id of the Addon.
 - `image` (String) Image of the Addon.
+- `max_quantity` (Number) The maximum quantity of the addon for each unit of the product. Null means no limit.
+- `min_quantity` (Number) The minimum quantity of the addon for each unit of the product. A value of 1 or more
+makes the addon required.
 - `name` (String) Name of the Addon.
-- `price` (Number) Amount of the addon.
+- `price` (Number) The unit price of a flat addon. For the volume and graduated pricing models, the first
+tier price.
+- `price_tiers` (Attributes List) The tiers of a volume or a graduated addon. Absent for a flat addon. (see [below for nested schema](#nestedatt--items--price_tiers))
+- `pricing_model` (String) The pricing model of the addon.
 - `tax_category` (String) Tax category applied to this Addon.
 - `updated_at` (String) Updated time.
+
+<a id="nestedatt--items--price_tiers"></a>
+### Nested Schema for `items.price_tiers`
+
+Read-Only:
+
+- `max` (Number) The last quantity of the tier. Only the last tier has null, and it must have null.
+- `min` (Number) The first quantity of the tier. The first tier starts at 1.
+- `unit_price` (Number) The price of one unit in this tier, in the lowest unit of the add-on currency. It must
+be 0 or more.
