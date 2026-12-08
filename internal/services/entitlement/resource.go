@@ -37,7 +37,7 @@ var resourceSpec = &engine.ResourceSpec{
 	UpdateOnlyFields: []string{},
 	UpdateFull:       false,
 	Rules: engine.Rules{
-		JSONAttrs:   map[string]bool{"integration_config.digital_files.files.content_type": true, "integration_config.digital_files.files.download_url": true, "integration_config.digital_files.files.expires_in": true, "integration_config.digital_files.files.file_id": true, "integration_config.digital_files.files.file_size": true, "integration_config.digital_files.files.filename": true},
+		JSONAttrs:   map[string]bool{"integration_config.digital_files.files.content_type": true, "integration_config.digital_files.files.download_url": true, "integration_config.digital_files.files.expires_in": true, "integration_config.digital_files.files.file_id": true, "integration_config.digital_files.files.file_size": true, "integration_config.digital_files.files.filename": true, "integration_config.digital_files.files.source": true},
 		KeepPrior:   map[string]bool{"integration_config.external_url": true, "integration_config.instructions": true},
 		ListKeys:    map[string]string{},
 		StripPrefix: map[string]string{},
@@ -123,6 +123,10 @@ var resourceSpec = &engine.ResourceSpec{
 										},
 										"filename": schema.StringAttribute{
 											MarkdownDescription: "Original filename of the attached file. A JSON document. Use `jsonencode()` to set it.",
+											Computed:            true,
+										},
+										"source": schema.StringAttribute{
+											MarkdownDescription: "The type of the file. Use it to select the route that reads the file. A JSON document. Use `jsonencode()` to set it.",
 											Computed:            true,
 										},
 										"content_type": schema.StringAttribute{
