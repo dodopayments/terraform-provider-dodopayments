@@ -397,6 +397,10 @@ var dataSourceSpec = &engine.DataSourceSpec{
 				MarkdownDescription: "The product collection ID this product belongs to, if any.",
 				Computed:            true,
 			},
+			"receipt_note": schema.StringAttribute{
+				MarkdownDescription: "The note that the receipt email and the receipt PDF of a purchase show for this\nproduct. `null` shows that the product has no note.",
+				Computed:            true,
+			},
 		},
 	},
 }
@@ -410,7 +414,7 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 	Name:            "products",
 	ListPath:        "products",
 	ParentParams:    []string{},
-	QueryParams:     []string{"archived", "brand_id", "recurring"},
+	QueryParams:     []string{"archived", "brand_id", "locale", "recurring"},
 	ItemsProperty:   "items",
 	PageNumberParam: "page_number",
 	PageSizeParam:   "page_size",
@@ -437,6 +441,10 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 			},
 			"brand_id": schema.StringAttribute{
 				MarkdownDescription: "filter by Brand id.",
+				Optional:            true,
+			},
+			"locale": schema.StringAttribute{
+				MarkdownDescription: "Shows the translated name, description and unit of the catalog entities in this\nlocale. The value must be a code from `GET /locales`, for example `fr`.\nA field with no translation, an unknown code, or no code shows the base text.\n\nDo not send a text from a localized response back in a create or update request.\nThe base text then changes to the translated text.",
 				Optional:            true,
 			},
 			"recurring": schema.BoolAttribute{
