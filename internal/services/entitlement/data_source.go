@@ -21,7 +21,7 @@ var dataSourceSpec = &engine.DataSourceSpec{
 	ReadPath:     "entitlements/%s",
 	ParentParams: []string{},
 	Rules: engine.Rules{
-		JSONAttrs:   map[string]bool{"integration_config.digital_files.files.content_type": true, "integration_config.digital_files.files.download_url": true, "integration_config.digital_files.files.expires_in": true, "integration_config.digital_files.files.file_id": true, "integration_config.digital_files.files.file_size": true, "integration_config.digital_files.files.filename": true},
+		JSONAttrs:   map[string]bool{"integration_config.digital_files.files.content_type": true, "integration_config.digital_files.files.download_url": true, "integration_config.digital_files.files.expires_in": true, "integration_config.digital_files.files.file_id": true, "integration_config.digital_files.files.file_size": true, "integration_config.digital_files.files.filename": true, "integration_config.digital_files.files.source": true},
 		KeepPrior:   map[string]bool{},
 		ListKeys:    map[string]string{},
 		StripPrefix: map[string]string{},
@@ -112,6 +112,10 @@ var dataSourceSpec = &engine.DataSourceSpec{
 											MarkdownDescription: "Original filename of the attached file. A JSON document. Use `jsonencode()` to set it.",
 											Computed:            true,
 										},
+										"source": schema.StringAttribute{
+											MarkdownDescription: "The type of the file. Use it to select the route that reads the file. A JSON document. Use `jsonencode()` to set it.",
+											Computed:            true,
+										},
 										"content_type": schema.StringAttribute{
 											MarkdownDescription: "Optional content-type declared at upload. A JSON document. Use `jsonencode()` to set it.",
 											Computed:            true,
@@ -193,7 +197,7 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 	Name:            "entitlements",
 	ListPath:        "entitlements",
 	ParentParams:    []string{},
-	QueryParams:     []string{"integration_type"},
+	QueryParams:     []string{"integration_type", "locale"},
 	ItemsProperty:   "items",
 	PageNumberParam: "page_number",
 	PageSizeParam:   "page_size",
@@ -204,7 +208,7 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 	MaxItemsAttr:    "max_items",
 	DefaultMaxItems: 1000,
 	Rules: engine.Rules{
-		JSONAttrs:   map[string]bool{"items.integration_config.digital_files.files.content_type": true, "items.integration_config.digital_files.files.download_url": true, "items.integration_config.digital_files.files.expires_in": true, "items.integration_config.digital_files.files.file_id": true, "items.integration_config.digital_files.files.file_size": true, "items.integration_config.digital_files.files.filename": true},
+		JSONAttrs:   map[string]bool{"items.integration_config.digital_files.files.content_type": true, "items.integration_config.digital_files.files.download_url": true, "items.integration_config.digital_files.files.expires_in": true, "items.integration_config.digital_files.files.file_id": true, "items.integration_config.digital_files.files.file_size": true, "items.integration_config.digital_files.files.filename": true, "items.integration_config.digital_files.files.source": true},
 		KeepPrior:   map[string]bool{},
 		ListKeys:    map[string]string{},
 		StripPrefix: map[string]string{},
@@ -218,6 +222,10 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 				MarkdownDescription: "Filter by integration type.",
 				Optional:            true,
 				Validators:          []validator.String{stringvalidator.OneOf("discord", "telegram", "github", "figma", "framer", "notion", "digital_files", "license_key", "feature_flag")},
+			},
+			"locale": schema.StringAttribute{
+				MarkdownDescription: "Shows the translated name, description and unit of the catalog entities in this\nlocale. The value must be a code from `GET /locales`, for example `fr`.\nA field with no translation, an unknown code, or no code shows the base text.\n\nDo not send a text from a localized response back in a create or update request.\nThe base text then changes to the translated text.",
+				Optional:            true,
 			},
 			"max_items": schema.Int64Attribute{
 				MarkdownDescription: "The maximum number of items to return. The default is 1000.",
@@ -307,6 +315,10 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 													},
 													"filename": schema.StringAttribute{
 														MarkdownDescription: "Original filename of the attached file. A JSON document. Use `jsonencode()` to set it.",
+														Computed:            true,
+													},
+													"source": schema.StringAttribute{
+														MarkdownDescription: "The type of the file. Use it to select the route that reads the file. A JSON document. Use `jsonencode()` to set it.",
 														Computed:            true,
 													},
 													"content_type": schema.StringAttribute{

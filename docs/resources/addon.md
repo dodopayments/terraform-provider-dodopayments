@@ -16,7 +16,7 @@ Manages a addon.
 resource "dodopayments_addon" "example" {
   currency     = "USD"
   name         = "example-addon"
-  price        = 100
+  price        = 1000
   tax_category = "digital_products"
 }
 ```
@@ -28,7 +28,6 @@ resource "dodopayments_addon" "example" {
 
 - `currency` (String) The currency of the Addon.
 - `name` (String) Name of the Addon.
-- `price` (Number) Amount of the addon.
 - `tax_category` (String) Tax category applied to this Addon.
 
 ### Optional
@@ -36,6 +35,17 @@ resource "dodopayments_addon" "example" {
 - `description` (String) Optional description of the Addon. If you remove this attribute from the configuration, the API keeps the last value.
 - `image_id` (String) Addon image id after its uploaded to S3.
 Pass `null` to remove the existing image, omit to keep it unchanged.
+- `max_quantity` (Number) The maximum quantity of the addon for each unit of the product. It must be equal to or
+more than `min_quantity`, and 1 or more. Omit it for no limit.
+- `min_quantity` (Number) The minimum quantity of the addon for each unit of the product. A value of 1 or more
+makes the addon required. The default is 0. If you remove this attribute from the configuration, the API keeps the last value.
+- `price` (Number) The unit price of a flat addon. It is necessary for the flat pricing model. For the volume
+and graduated pricing models, the server stores the first tier price. If you remove this attribute from the configuration, the API keeps the last value.
+- `price_tiers` (Attributes List) The tiers of a volume or a graduated addon: 2 to 20 tiers. The first tier starts
+at 1. Each next tier starts at the max of the previous tier plus 1. Only the last
+tier has a null max. A volume tier needs a unit_price of 1 or more. A graduated
+tier can have a unit_price of 0, but not all tiers. (see [below for nested schema](#nestedatt--price_tiers))
+- `pricing_model` (String) The pricing model of the addon. The default is `flat`. If you remove this attribute from the configuration, the API keeps the last value.
 
 ### Read-Only
 
@@ -44,6 +54,19 @@ Pass `null` to remove the existing image, omit to keep it unchanged.
 - `id` (String) id of the Addon.
 - `image` (String) Image of the Addon.
 - `updated_at` (String) Updated time.
+
+<a id="nestedatt--price_tiers"></a>
+### Nested Schema for `price_tiers`
+
+Required:
+
+- `min` (Number) The first quantity of the tier. The first tier starts at 1.
+- `unit_price` (Number) The price of one unit in this tier, in the lowest unit of the add-on currency. It must
+be 0 or more.
+
+Optional:
+
+- `max` (Number) The last quantity of the tier. Only the last tier has null, and it must have null. If you remove this attribute from the configuration, the API keeps the last value.
 
 ## Import
 
