@@ -114,7 +114,7 @@ var resourceSpec = &engine.ResourceSpec{
 				MarkdownDescription: "The unit price of a flat addon. It is necessary for the flat pricing model. For the volume\nand graduated pricing models, the server stores the first tier price. If you remove this attribute from the configuration, the API keeps the last value.",
 				Optional:            true,
 				Computed:            true,
-				PlanModifiers:       []planmodifier.Int64{int64planmodifier.UseStateForUnknown()},
+				PlanModifiers:       []planmodifier.Int64{int64planmodifier.UseStateForUnknown(), priceFromTiers{}},
 			},
 			"price_tiers": schema.ListNestedAttribute{
 				MarkdownDescription: "The tiers of a volume or a graduated addon: 2 to 20 tiers. The first tier starts\nat 1. Each next tier starts at the max of the previous tier plus 1. Only the last\ntier has a null max. A volume tier needs a unit_price of 1 or more. A graduated\ntier can have a unit_price of 0, but not all tiers.",
