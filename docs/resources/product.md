@@ -168,6 +168,12 @@ Requires `trial_period_days > 0`. Omit or null for a free trial (the default). O
 when a paid trial is configured. Only for `type` `recurring_price`. If you remove this attribute from the configuration, the API keeps the last value.
 - `trial_payment_method_optional` (Boolean) Let a customer start a free trial with no card. Defaults to false. Only for `type` `recurring_price`. If you remove this attribute from the configuration, the API keeps the last value.
 - `trial_period_days` (Number) Number of days for the trial period. A value of `0` indicates no trial period. Only for `type` `recurring_price`. If you remove this attribute from the configuration, the API keeps the last value.
+- `usage_threshold_amount` (Number) When the unbilled usage of a subscription reaches this amount, Dodo Payments charges the
+unbilled usage at once. Represented in the lowest denomination of the currency.
+A new subscription copies this value. Null turns it off. In a `PATCH`, no field keeps the
+current value. Only for `type` `usage_based_price`. If you remove this attribute from the configuration, the API keeps the last value.
+- `usage_threshold_failure_action` (String) The subscription status after a failed threshold payment. A new subscription copies this
+value. Defaults to `continue`. In a `PATCH`, no field keeps the current value. Only for `type` `usage_based_price`. If you remove this attribute from the configuration, the API keeps the last value.
 - `zero_amount_payment_method_optional` (Boolean) Let a customer start a subscription with no card, when the amount due
 today is `0` (a native `0` price, or a 100% discount). Defaults to false. Only for `type` `recurring_price`. If you remove this attribute from the configuration, the API keeps the last value.
 
@@ -200,6 +206,7 @@ Required:
 
 Optional:
 
+- `auto_top_up` (Attributes) Auto top-up defaults. A new subscription copies them. Null turns auto top-up off. If you remove this attribute from the configuration, the API keeps the last value. (see [below for nested schema](#nestedatt--credit_entitlements--auto_top_up))
 - `currency` (String) Currency for credit-related pricing. If you remove this attribute from the configuration, the API keeps the last value.
 - `expires_after_days` (Number) Number of days after which credits expire. If you remove this attribute from the configuration, the API keeps the last value.
 - `low_balance_threshold_percent` (Number) Balance threshold percentage for low balance notifications (0-100). If you remove this attribute from the configuration, the API keeps the last value.
@@ -221,6 +228,20 @@ Read-Only:
 - `credit_entitlement_name` (String) Name of the credit entitlement.
 - `credit_entitlement_unit` (String) Unit label for the credit entitlement.
 - `id` (String) Unique ID of this mapping.
+
+<a id="nestedatt--credit_entitlements--auto_top_up"></a>
+### Nested Schema for `credit_entitlements.auto_top_up`
+
+Required:
+
+- `enabled` (Boolean) Whether a debit below the threshold starts a refill.
+
+Optional:
+
+- `credits` (String) The credits of one refill. Null uses the credits of one billing period. If you remove this attribute from the configuration, the API keeps the last value.
+- `max_refills_per_period` (Number) The maximum number of refills in one billing period of the subscription. If you remove this attribute from the configuration, the API keeps the last value.
+- `threshold` (String) A refill starts when a debit takes the balance below this value. If you remove this attribute from the configuration, the API keeps the last value.
+
 
 
 <a id="nestedatt--entitlements"></a>

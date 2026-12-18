@@ -33,7 +33,7 @@ expired, not usage-exhausted). `false` = not currently redeemable
 - `code` (String) Filter by discount code (partial match, case-insensitive).
 - `discount_type` (String)
 - `max_items` (Number) The maximum number of items to return. The default is 1000.
-- `product_id` (String) Filter by product restriction (only discounts that apply to this product).
+- `product_id` (String) Filter by restriction: only the discounts that list this product ID or add-on ID.
 
 ### Read-Only
 
@@ -58,7 +58,7 @@ Empty for discounts without any configured currency options. (see [below for nes
 - `per_customer_usage_limit` (Number) Maximum number of times a single customer may redeem this discount, if any.
 - `preserve_on_plan_change` (Boolean) Whether this discount should be preserved when a subscription changes plans.
 Default: false (discount is removed on plan change).
-- `restricted_to` (Set of String) List of product IDs to which this discount is restricted.
+- `restricted_to` (Set of String) The product IDs and the add-on IDs that this discount covers. Empty covers all items.
 - `starts_at` (String) Optional date/time before which the discount is not yet active. NULL = active immediately.
 - `subscription_cycles` (Number) Number of subscription billing cycles this discount is valid for.
 If not provided, the discount will be applied indefinitely to
