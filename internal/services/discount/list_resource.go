@@ -37,7 +37,7 @@ var listResourceSpec = &engine.ListResourceSpec{
 				Validators: []validator.String{stringvalidator.OneOf("flat", "percentage")},
 			},
 			"product_id": schema.StringAttribute{
-				MarkdownDescription: "Filter by product restriction (only discounts that apply to this product).",
+				MarkdownDescription: "Filter by restriction: only the discounts that list this product ID or add-on ID.",
 				Optional:            true,
 			},
 		},
