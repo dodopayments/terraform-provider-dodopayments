@@ -31,8 +31,8 @@ var resourceSpec = &engine.ResourceSpec{
 	UpdateMethod:     "PATCH",
 	DeletePath:       "addons/%s",
 	DeleteMethod:     "DELETE",
-	CreateFields:     []string{"currency", "description", "max_quantity", "min_quantity", "name", "price", "price_tiers", "pricing_model", "tax_category"},
-	UpdateFields:     []string{"currency", "description", "image_id", "max_quantity", "min_quantity", "name", "price", "price_tiers", "pricing_model", "tax_category"},
+	CreateFields:     []string{"currency", "description", "max_quantity", "min_quantity", "name", "price", "price_tiers", "pricing_model", "tax_category", "trial_billing"},
+	UpdateFields:     []string{"currency", "description", "image_id", "max_quantity", "min_quantity", "name", "price", "price_tiers", "pricing_model", "tax_category", "trial_billing"},
 	UpdateOnlyFields: []string{"image_id"},
 	UpdateFull:       false,
 	Rules: engine.Rules{
@@ -148,6 +148,13 @@ var resourceSpec = &engine.ResourceSpec{
 				MarkdownDescription: "Tax category applied to this Addon.",
 				Required:            true,
 				Validators:          []validator.String{stringvalidator.OneOf("digital_products", "saas", "e_book", "edtech", "live_tutoring")},
+			},
+			"trial_billing": schema.StringAttribute{
+				MarkdownDescription: "When the addon bills in a trial of its subscription. `at_trial_end` (the default) bills it\nwith the plan at the trial end. `upfront` charges it at signup and at each change in the\ntrial, for the time until the trial end. If you remove this attribute from the configuration, the API keeps the last value.",
+				Optional:            true,
+				Computed:            true,
+				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+				Validators:          []validator.String{stringvalidator.OneOf("at_trial_end", "upfront")},
 			},
 			"updated_at": schema.StringAttribute{
 				MarkdownDescription: "Updated time.",

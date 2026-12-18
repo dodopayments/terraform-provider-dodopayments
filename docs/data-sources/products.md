@@ -192,6 +192,12 @@ when a paid trial is configured. Only for `type` `recurring_price`.
 - `trial_payment_method_optional` (Boolean) Let a customer start a free trial with no card. Defaults to false. Only for `type` `recurring_price`.
 - `trial_period_days` (Number) Number of days for the trial period. A value of `0` indicates no trial period. Only for `type` `recurring_price`.
 - `type` (String)
+- `usage_threshold_amount` (Number) When the unbilled usage of a subscription reaches this amount, Dodo Payments charges the
+unbilled usage at once. Represented in the lowest denomination of the currency.
+A new subscription copies this value. Null turns it off. In a `PATCH`, no field keeps the
+current value. Only for `type` `usage_based_price`.
+- `usage_threshold_failure_action` (String) The subscription status after a failed threshold payment. A new subscription copies this
+value. Defaults to `continue`. In a `PATCH`, no field keeps the current value. Only for `type` `usage_based_price`.
 - `zero_amount_payment_method_optional` (Boolean) Let a customer start a subscription with no card, when the amount due
 today is `0` (a native `0` price, or a 100% discount). Defaults to false. Only for `type` `recurring_price`.
 
