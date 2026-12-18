@@ -95,6 +95,32 @@ var resourceSpec = &engine.ResourceSpec{
 				Computed:            true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"auto_top_up": schema.SingleNestedAttribute{
+							MarkdownDescription: "Auto top-up defaults. A new subscription copies them. Null turns auto top-up off. If you remove this attribute from the configuration, the API keeps the last value.",
+							Optional:            true,
+							Computed:            true,
+							Attributes: map[string]schema.Attribute{
+								"credits": schema.StringAttribute{
+									MarkdownDescription: "The credits of one refill. Null uses the credits of one billing period. If you remove this attribute from the configuration, the API keeps the last value.",
+									Optional:            true,
+									Computed:            true,
+								},
+								"enabled": schema.BoolAttribute{
+									MarkdownDescription: "Whether a debit below the threshold starts a refill.",
+									Required:            true,
+								},
+								"max_refills_per_period": schema.Int64Attribute{
+									MarkdownDescription: "The maximum number of refills in one billing period of the subscription. If you remove this attribute from the configuration, the API keeps the last value.",
+									Optional:            true,
+									Computed:            true,
+								},
+								"threshold": schema.StringAttribute{
+									MarkdownDescription: "A refill starts when a debit takes the balance below this value. If you remove this attribute from the configuration, the API keeps the last value.",
+									Optional:            true,
+									Computed:            true,
+								},
+							},
+						},
 						"credit_entitlement_id": schema.StringAttribute{
 							MarkdownDescription: "ID of the credit entitlement to attach.",
 							Required:            true,
@@ -475,6 +501,17 @@ var resourceSpec = &engine.ResourceSpec{
 					"type": schema.StringAttribute{
 						Required:   true,
 						Validators: []validator.String{stringvalidator.OneOf("one_time_price", "recurring_price", "usage_based_price")},
+					},
+					"usage_threshold_amount": schema.Int64Attribute{
+						MarkdownDescription: "When the unbilled usage of a subscription reaches this amount, Dodo Payments charges the\nunbilled usage at once. Represented in the lowest denomination of the currency.\nA new subscription copies this value. Null turns it off. In a `PATCH`, no field keeps the\ncurrent value. Only for `type` `usage_based_price`. If you remove this attribute from the configuration, the API keeps the last value.",
+						Optional:            true,
+						Computed:            true,
+					},
+					"usage_threshold_failure_action": schema.StringAttribute{
+						MarkdownDescription: "The subscription status after a failed threshold payment. A new subscription copies this\nvalue. Defaults to `continue`. In a `PATCH`, no field keeps the current value. Only for `type` `usage_based_price`. If you remove this attribute from the configuration, the API keeps the last value.",
+						Optional:            true,
+						Computed:            true,
+						Validators:          []validator.String{stringvalidator.OneOf("hold", "continue")},
 					},
 					"zero_amount_payment_method_optional": schema.BoolAttribute{
 						MarkdownDescription: "Let a customer start a subscription with no card, when the amount due\ntoday is `0` (a native `0` price, or a 100% discount). Defaults to false. Only for `type` `recurring_price`. If you remove this attribute from the configuration, the API keeps the last value.",
