@@ -69,7 +69,7 @@ var dataSourceSpec = &engine.DataSourceSpec{
 				Computed:            true,
 			},
 			"restricted_to": schema.SetAttribute{
-				MarkdownDescription: "List of product IDs to which this discount is restricted.",
+				MarkdownDescription: "The product IDs and the add-on IDs that this discount covers. Empty covers all items.",
 				Computed:            true,
 				ElementType:         types.StringType,
 			},
@@ -176,7 +176,7 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 				Validators: []validator.String{stringvalidator.OneOf("flat", "percentage")},
 			},
 			"product_id": schema.StringAttribute{
-				MarkdownDescription: "Filter by product restriction (only discounts that apply to this product).",
+				MarkdownDescription: "Filter by restriction: only the discounts that list this product ID or add-on ID.",
 				Optional:            true,
 			},
 			"max_items": schema.Int64Attribute{
@@ -222,7 +222,7 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 							Computed:            true,
 						},
 						"restricted_to": schema.SetAttribute{
-							MarkdownDescription: "List of product IDs to which this discount is restricted.",
+							MarkdownDescription: "The product IDs and the add-on IDs that this discount covers. Empty covers all items.",
 							Computed:            true,
 							ElementType:         types.StringType,
 						},
