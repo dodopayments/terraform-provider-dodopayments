@@ -32,4 +32,4 @@ expired, not usage-exhausted). `false` = not currently redeemable
 (expired, usage-exhausted, or pending a future `starts_at`).
 - `code` (String) Filter by discount code (partial match, case-insensitive).
 - `discount_type` (String)
-- `product_id` (String) Filter by product restriction (only discounts that apply to this product).
+- `product_id` (String) Filter by restriction: only the discounts that list this product ID or add-on ID.

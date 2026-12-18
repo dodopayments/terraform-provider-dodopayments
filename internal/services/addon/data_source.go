@@ -64,6 +64,10 @@ var dataSourceSpec = &engine.DataSourceSpec{
 				MarkdownDescription: "Tax category applied to this Addon.",
 				Computed:            true,
 			},
+			"trial_billing": schema.StringAttribute{
+				MarkdownDescription: "When the addon bills in a trial of its subscription.",
+				Computed:            true,
+			},
 			"updated_at": schema.StringAttribute{
 				MarkdownDescription: "Updated time.",
 				Computed:            true,
@@ -185,6 +189,10 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 						},
 						"tax_category": schema.StringAttribute{
 							MarkdownDescription: "Tax category applied to this Addon.",
+							Computed:            true,
+						},
+						"trial_billing": schema.StringAttribute{
+							MarkdownDescription: "When the addon bills in a trial of its subscription.",
 							Computed:            true,
 						},
 						"updated_at": schema.StringAttribute{

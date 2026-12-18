@@ -60,6 +60,7 @@ tier price.
 - `price_tiers` (Attributes List) The tiers of a volume or a graduated addon. Absent for a flat addon. (see [below for nested schema](#nestedatt--items--price_tiers))
 - `pricing_model` (String) The pricing model of the addon.
 - `tax_category` (String) Tax category applied to this Addon.
+- `trial_billing` (String) When the addon bills in a trial of its subscription.
 - `updated_at` (String) Updated time.
 
 <a id="nestedatt--items--price_tiers"></a>
