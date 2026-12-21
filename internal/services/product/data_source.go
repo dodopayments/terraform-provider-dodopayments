@@ -53,6 +53,28 @@ var dataSourceSpec = &engine.DataSourceSpec{
 							MarkdownDescription: "Unique ID of this mapping.",
 							Computed:            true,
 						},
+						"auto_top_up": schema.SingleNestedAttribute{
+							MarkdownDescription: "Auto top-up defaults of the credit entitlement.",
+							Computed:            true,
+							Attributes: map[string]schema.Attribute{
+								"enabled": schema.BoolAttribute{
+									MarkdownDescription: "Whether a debit below the threshold starts a refill.",
+									Computed:            true,
+								},
+								"credits": schema.StringAttribute{
+									MarkdownDescription: "The credits of one refill. Null uses the credits of one billing period.",
+									Computed:            true,
+								},
+								"max_refills_per_period": schema.Int64Attribute{
+									MarkdownDescription: "The maximum number of refills in one billing period of the subscription.",
+									Computed:            true,
+								},
+								"threshold": schema.StringAttribute{
+									MarkdownDescription: "A refill starts when a debit takes the balance below this value.",
+									Computed:            true,
+								},
+							},
+						},
 						"credit_entitlement_id": schema.StringAttribute{
 							MarkdownDescription: "ID of the credit entitlement.",
 							Computed:            true,
@@ -67,6 +89,10 @@ var dataSourceSpec = &engine.DataSourceSpec{
 						},
 						"credits_amount": schema.StringAttribute{
 							MarkdownDescription: "Number of credits granted.",
+							Computed:            true,
+						},
+						"expires_at_renewal": schema.BoolAttribute{
+							MarkdownDescription: "Whether the unused subscription credits expire at the next renewal or plan change.",
 							Computed:            true,
 						},
 						"overage_behavior": schema.StringAttribute{
@@ -361,6 +387,14 @@ var dataSourceSpec = &engine.DataSourceSpec{
 								},
 							},
 						},
+					},
+					"usage_threshold_amount": schema.Int64Attribute{
+						MarkdownDescription: "When the unbilled usage of a subscription reaches this amount, Dodo Payments charges the\nunbilled usage at once. Represented in the lowest denomination of the currency.\nA new subscription copies this value. Null turns it off. In a `PATCH`, no field keeps the\ncurrent value. Only for `type` `usage_based_price`.",
+						Computed:            true,
+					},
+					"usage_threshold_failure_action": schema.StringAttribute{
+						MarkdownDescription: "The subscription status after a failed threshold payment. A new subscription copies this\nvalue. Defaults to `continue`. In a `PATCH`, no field keeps the current value. Only for `type` `usage_based_price`.",
+						Computed:            true,
 					},
 				},
 			},
@@ -725,6 +759,14 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 											},
 										},
 									},
+								},
+								"usage_threshold_amount": schema.Int64Attribute{
+									MarkdownDescription: "When the unbilled usage of a subscription reaches this amount, Dodo Payments charges the\nunbilled usage at once. Represented in the lowest denomination of the currency.\nA new subscription copies this value. Null turns it off. In a `PATCH`, no field keeps the\ncurrent value. Only for `type` `usage_based_price`.",
+									Computed:            true,
+								},
+								"usage_threshold_failure_action": schema.StringAttribute{
+									MarkdownDescription: "The subscription status after a failed threshold payment. A new subscription copies this\nvalue. Defaults to `continue`. In a `PATCH`, no field keeps the current value. Only for `type` `usage_based_price`.",
+									Computed:            true,
 								},
 							},
 						},

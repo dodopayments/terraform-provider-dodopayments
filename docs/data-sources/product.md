@@ -106,12 +106,14 @@ product. `null` shows that the product has no note.
 
 Read-Only:
 
+- `auto_top_up` (Attributes) Auto top-up defaults of the credit entitlement. (see [below for nested schema](#nestedatt--credit_entitlements--auto_top_up))
 - `credit_entitlement_id` (String) ID of the credit entitlement.
 - `credit_entitlement_name` (String) Name of the credit entitlement.
 - `credit_entitlement_unit` (String) Unit label for the credit entitlement.
 - `credits_amount` (String) Number of credits granted.
 - `currency` (String) Currency.
 - `expires_after_days` (Number) Days until credits expire.
+- `expires_at_renewal` (Boolean) Whether the unused subscription credits expire at the next renewal or plan change.
 - `id` (String) Unique ID of this mapping.
 - `low_balance_threshold_percent` (Number) Low balance threshold percentage.
 - `max_rollover_count` (Number) Maximum rollover cycles.
@@ -126,6 +128,17 @@ Read-Only:
 - `rollover_timeframe_interval` (String) Rollover timeframe interval.
 - `trial_credits` (String) Trial credits.
 - `trial_credits_expire_after_trial` (Boolean) Whether trial credits expire after trial.
+
+<a id="nestedatt--credit_entitlements--auto_top_up"></a>
+### Nested Schema for `credit_entitlements.auto_top_up`
+
+Read-Only:
+
+- `credits` (String) The credits of one refill. Null uses the credits of one billing period.
+- `enabled` (Boolean) Whether a debit below the threshold starts a refill.
+- `max_refills_per_period` (Number) The maximum number of refills in one billing period of the subscription.
+- `threshold` (String) A refill starts when a debit takes the balance below this value.
+
 
 
 <a id="nestedatt--entitlements"></a>
@@ -246,6 +259,12 @@ when a paid trial is configured. Only for `type` `recurring_price`.
 - `trial_payment_method_optional` (Boolean) Let a customer start a free trial with no card. Defaults to false. Only for `type` `recurring_price`.
 - `trial_period_days` (Number) Number of days for the trial period. A value of `0` indicates no trial period. Only for `type` `recurring_price`.
 - `type` (String)
+- `usage_threshold_amount` (Number) When the unbilled usage of a subscription reaches this amount, Dodo Payments charges the
+unbilled usage at once. Represented in the lowest denomination of the currency.
+A new subscription copies this value. Null turns it off. In a `PATCH`, no field keeps the
+current value. Only for `type` `usage_based_price`.
+- `usage_threshold_failure_action` (String) The subscription status after a failed threshold payment. A new subscription copies this
+value. Defaults to `continue`. In a `PATCH`, no field keeps the current value. Only for `type` `usage_based_price`.
 - `zero_amount_payment_method_optional` (Boolean) Let a customer start a subscription with no card, when the amount due
 today is `0` (a native `0` price, or a 100% discount). Defaults to false. Only for `type` `recurring_price`.
 

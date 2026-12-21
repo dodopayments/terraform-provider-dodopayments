@@ -159,7 +159,7 @@ var resourceSpec = &engine.ResourceSpec{
 				PlanModifiers:       []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
 			},
 			"restricted_to": schema.SetAttribute{
-				MarkdownDescription: "List of product IDs to restrict usage (if any). If you remove this attribute from the configuration, the API keeps the last value.",
+				MarkdownDescription: "The product IDs and the add-on IDs that the code covers. An ID that starts with `adn_`\nis an add-on. The code covers only the listed items. No list covers all items. If you remove this attribute from the configuration, the API keeps the last value.",
 				Optional:            true,
 				Computed:            true,
 				ElementType:         types.StringType,
