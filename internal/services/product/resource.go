@@ -149,6 +149,11 @@ var resourceSpec = &engine.ResourceSpec{
 							Optional:            true,
 							Computed:            true,
 						},
+						"expires_at_renewal": schema.BoolAttribute{
+							MarkdownDescription: "When true, the unused subscription credits expire at the next renewal or plan change, in\nthe same step that grants the new credits. Do not set it with `expires_after_days`. Only\nfor a subscription product. With `trial_credits`, `trial_credits_expire_after_trial` must be\ntrue. A subscription copies this value when it starts. When the subscription ends, the\nunused credits of its last allocation stay. If you remove this attribute from the configuration, the API keeps the last value.",
+							Optional:            true,
+							Computed:            true,
+						},
 						"id": schema.StringAttribute{
 							MarkdownDescription: "Unique ID of this mapping.",
 							Computed:            true,

@@ -113,6 +113,7 @@ Read-Only:
 - `credits_amount` (String) Number of credits granted.
 - `currency` (String) Currency.
 - `expires_after_days` (Number) Days until credits expire.
+- `expires_at_renewal` (Boolean) Whether the unused subscription credits expire at the next renewal or plan change.
 - `id` (String) Unique ID of this mapping.
 - `low_balance_threshold_percent` (Number) Low balance threshold percentage.
 - `max_rollover_count` (Number) Maximum rollover cycles.
