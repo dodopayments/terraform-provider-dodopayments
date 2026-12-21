@@ -91,6 +91,10 @@ var dataSourceSpec = &engine.DataSourceSpec{
 							MarkdownDescription: "Number of credits granted.",
 							Computed:            true,
 						},
+						"expires_at_renewal": schema.BoolAttribute{
+							MarkdownDescription: "Whether the unused subscription credits expire at the next renewal or plan change.",
+							Computed:            true,
+						},
 						"overage_behavior": schema.StringAttribute{
 							MarkdownDescription: "Controls how overage is handled at billing cycle end.",
 							Computed:            true,
