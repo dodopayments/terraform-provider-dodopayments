@@ -209,6 +209,11 @@ Optional:
 - `auto_top_up` (Attributes) Auto top-up defaults. A new subscription copies them. Null turns auto top-up off. If you remove this attribute from the configuration, the API keeps the last value. (see [below for nested schema](#nestedatt--credit_entitlements--auto_top_up))
 - `currency` (String) Currency for credit-related pricing. If you remove this attribute from the configuration, the API keeps the last value.
 - `expires_after_days` (Number) Number of days after which credits expire. If you remove this attribute from the configuration, the API keeps the last value.
+- `expires_at_renewal` (Boolean) When true, the unused subscription credits expire at the next renewal or plan change, in
+the same step that grants the new credits. Do not set it with `expires_after_days`. Only
+for a subscription product. With `trial_credits`, `trial_credits_expire_after_trial` must be
+true. A subscription copies this value when it starts. When the subscription ends, the
+unused credits of its last allocation stay. If you remove this attribute from the configuration, the API keeps the last value.
 - `low_balance_threshold_percent` (Number) Balance threshold percentage for low balance notifications (0-100). If you remove this attribute from the configuration, the API keeps the last value.
 - `max_rollover_count` (Number) Maximum number of rollover cycles allowed. If you remove this attribute from the configuration, the API keeps the last value.
 - `overage_behavior` (String) Controls how overage is handled at billing cycle end. If you remove this attribute from the configuration, the API keeps the last value.
