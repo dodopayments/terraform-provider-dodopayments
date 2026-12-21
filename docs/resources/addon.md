@@ -46,6 +46,9 @@ at 1. Each next tier starts at the max of the previous tier plus 1. Only the las
 tier has a null max. A volume tier needs a unit_price of 1 or more. A graduated
 tier can have a unit_price of 0, but not all tiers. (see [below for nested schema](#nestedatt--price_tiers))
 - `pricing_model` (String) The pricing model of the addon. The default is `flat`. If you remove this attribute from the configuration, the API keeps the last value.
+- `trial_billing` (String) When the addon bills in a trial of its subscription. `at_trial_end` (the default) bills it
+with the plan at the trial end. `upfront` charges it at signup and at each change in the
+trial, for the time until the trial end. If you remove this attribute from the configuration, the API keeps the last value.
 
 ### Read-Only
 
