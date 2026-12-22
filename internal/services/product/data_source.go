@@ -494,6 +494,10 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 				Computed:            true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"brand_id": schema.StringAttribute{
+							MarkdownDescription: "Brand ID of the product. For the Primary Brand, this is the business ID.",
+							Computed:            true,
+						},
 						"business_id": schema.StringAttribute{
 							MarkdownDescription: "Unique identifier for the business to which the product belongs.",
 							Computed:            true,

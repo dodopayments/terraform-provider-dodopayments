@@ -206,6 +206,10 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 							MarkdownDescription: "Collection ID.",
 							Computed:            true,
 						},
+						"brand_id": schema.StringAttribute{
+							MarkdownDescription: "Brand ID of the collection. For the Primary Brand, this is the business ID.",
+							Computed:            true,
+						},
 						"created_at": schema.StringAttribute{
 							MarkdownDescription: "Timestamp when created.",
 							Computed:            true,

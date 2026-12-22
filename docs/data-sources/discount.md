@@ -52,6 +52,9 @@ Default: false (discount is removed on plan change).
 - `subscription_cycles` (Number) Number of subscription billing cycles this discount is valid for.
 If not provided, the discount will be applied indefinitely to
 all recurring payments related to the subscription.
+- `times_reserved` (Number) The number of uses that unpaid payments and open invoices hold now. A held use counts
+against `usage_limit` until its payment closes or the hold expires. The discount routes
+fill it.
 - `times_used` (Number) How many times this discount has been used.
 - `type` (String) The type of discount (`percentage` or `flat`).
 - `usage_limit` (Number) Usage limit for this discount, if any.
