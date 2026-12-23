@@ -159,7 +159,7 @@ var resourceSpec = &engine.ResourceSpec{
 				PlanModifiers:       []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
 			},
 			"restricted_to": schema.SetAttribute{
-				MarkdownDescription: "List of product IDs to restrict usage (if any). If you remove this attribute from the configuration, the API keeps the last value.",
+				MarkdownDescription: "The product IDs and the add-on IDs that the code covers. An ID that starts with `adn_`\nis an add-on. The code covers only the listed items. No list covers all items. If you remove this attribute from the configuration, the API keeps the last value.",
 				Optional:            true,
 				Computed:            true,
 				ElementType:         types.StringType,
@@ -172,6 +172,11 @@ var resourceSpec = &engine.ResourceSpec{
 			"subscription_cycles": schema.Int64Attribute{
 				MarkdownDescription: "Number of subscription billing cycles this discount is valid for.\nIf not provided, the discount will be applied indefinitely to\nall recurring payments related to the subscription.",
 				Optional:            true,
+			},
+			"times_reserved": schema.Int64Attribute{
+				MarkdownDescription: "The number of uses that unpaid payments and open invoices hold now. A held use counts\nagainst `usage_limit` until its payment closes or the hold expires. The discount routes\nfill it.",
+				Computed:            true,
+				PlanModifiers:       []planmodifier.Int64{int64planmodifier.UseStateForUnknown()},
 			},
 			"times_used": schema.Int64Attribute{
 				MarkdownDescription: "How many times this discount has been used.",

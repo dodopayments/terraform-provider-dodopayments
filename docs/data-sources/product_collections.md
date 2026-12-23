@@ -46,6 +46,7 @@ The base text then changes to the translated text.
 
 Read-Only:
 
+- `brand_id` (String) Brand ID of the collection. For the Primary Brand, this is the business ID.
 - `created_at` (String) Timestamp when created.
 - `description` (String) Collection description.
 - `id` (String) Collection ID.
