@@ -173,6 +173,11 @@ var resourceSpec = &engine.ResourceSpec{
 				MarkdownDescription: "Number of subscription billing cycles this discount is valid for.\nIf not provided, the discount will be applied indefinitely to\nall recurring payments related to the subscription.",
 				Optional:            true,
 			},
+			"times_reserved": schema.Int64Attribute{
+				MarkdownDescription: "The number of uses that unpaid payments and open invoices hold now. A held use counts\nagainst `usage_limit` until its payment closes or the hold expires. The discount routes\nfill it.",
+				Computed:            true,
+				PlanModifiers:       []planmodifier.Int64{int64planmodifier.UseStateForUnknown()},
+			},
 			"times_used": schema.Int64Attribute{
 				MarkdownDescription: "How many times this discount has been used.",
 				Computed:            true,

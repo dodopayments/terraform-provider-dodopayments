@@ -67,6 +67,9 @@ Must be >= 1 if provided.
 - `created_at` (String) Timestamp when the discount is created.
 - `discount_id` (String) The unique discount ID.
 - `id` (String) The ID of the object.
+- `times_reserved` (Number) The number of uses that unpaid payments and open invoices hold now. A held use counts
+against `usage_limit` until its payment closes or the hold expires. The discount routes
+fill it.
 - `times_used` (Number) How many times this discount has been used.
 
 <a id="nestedatt--currency_options"></a>

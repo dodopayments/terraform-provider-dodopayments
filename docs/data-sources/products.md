@@ -50,6 +50,7 @@ The base text then changes to the translated text.
 
 Read-Only:
 
+- `brand_id` (String) Brand ID of the product. For the Primary Brand, this is the business ID.
 - `business_id` (String) Unique identifier for the business to which the product belongs.
 - `created_at` (String) Timestamp when the product was created.
 - `currency` (String) Currency of the price.
