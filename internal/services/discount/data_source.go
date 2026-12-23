@@ -125,6 +125,10 @@ var dataSourceSpec = &engine.DataSourceSpec{
 				MarkdownDescription: "Number of subscription billing cycles this discount is valid for.\nIf not provided, the discount will be applied indefinitely to\nall recurring payments related to the subscription.",
 				Computed:            true,
 			},
+			"times_reserved": schema.Int64Attribute{
+				MarkdownDescription: "The number of uses that unpaid payments and open invoices hold now. A held use counts\nagainst `usage_limit` until its payment closes or the hold expires. The discount routes\nfill it.",
+				Computed:            true,
+			},
 			"usage_limit": schema.Int64Attribute{
 				MarkdownDescription: "Usage limit for this discount, if any.",
 				Computed:            true,
@@ -276,6 +280,10 @@ var listDataSourceSpec = &engine.ListDataSourceSpec{
 						},
 						"subscription_cycles": schema.Int64Attribute{
 							MarkdownDescription: "Number of subscription billing cycles this discount is valid for.\nIf not provided, the discount will be applied indefinitely to\nall recurring payments related to the subscription.",
+							Computed:            true,
+						},
+						"times_reserved": schema.Int64Attribute{
+							MarkdownDescription: "The number of uses that unpaid payments and open invoices hold now. A held use counts\nagainst `usage_limit` until its payment closes or the hold expires. The discount routes\nfill it.",
 							Computed:            true,
 						},
 						"usage_limit": schema.Int64Attribute{
