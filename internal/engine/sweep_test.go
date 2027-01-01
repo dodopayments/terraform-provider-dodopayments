@@ -5,6 +5,7 @@ package engine
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"sort"
@@ -12,6 +13,8 @@ import (
 	"strings"
 	"sync"
 	"testing"
+
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 
 	sdk "github.com/dodopayments/dodopayments-go"
 	"github.com/dodopayments/dodopayments-go/option"
@@ -67,6 +70,32 @@ func TestSweepDeletesOnlyMarkedObjects(t *testing.T) {
 	sort.Strings(deleted)
 	if got := strings.Join(deleted, ","); got != "a,c,d" {
 		t.Errorf("deleted %q, want \"a,c,d\"", got)
+	}
+}
+
+func TestPathArgumentsStayInOneSegment(t *testing.T) {
+	var path string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		path = r.URL.EscapedPath()
+		_, _ = w.Write([]byte("{}"))
+	}))
+	defer srv.Close()
+	c := sdk.NewClient(option.WithBaseURL(srv.URL), option.WithBearerToken("test"), option.WithMaxRetries(0))
+	get := func(id string) error {
+		path = ""
+		target := fmt.Sprintf("items/%s/parts", pathArgs("items/%s/parts", tftypes.Value{}, nil, id)...)
+		_, _, err := call(context.Background(), c, http.MethodGet, target+"?q=a/../b", nil)
+		return err
+	}
+	for _, id := range []string{"", ".", ".."} {
+		if err := get(id); err == nil || path != "" {
+			t.Errorf("id %q: got error %v and a request to %q, want an error and no request", id, err, path)
+		}
+	}
+	for id, want := range map[string]string{"a": "a", "../a": "..%2Fa", "a?b": "a%3Fb", "50%": "50%25"} {
+		if err := get(id); err != nil || path != "/items/"+want+"/parts" {
+			t.Errorf("id %q: got error %v and a request to %q", id, err, path)
+		}
 	}
 }
 
