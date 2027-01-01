@@ -379,7 +379,8 @@ func (r *Resource) buildBody(plan tftypes.Value, fields []string, prior *tftypes
 			continue
 		}
 		if prior != nil && !r.spec.UpdateFull {
-			if old, ok := priorAttrs[name]; ok && old.Equal(v) {
+			// An unknown value is not in the request. The API resets it when it replaces a list item, so it is not a change.
+			if old, ok := priorAttrs[name]; ok && !valueChanged(tftypes.NewValue(v.Type(), nil), v, old) {
 				continue
 			}
 		}

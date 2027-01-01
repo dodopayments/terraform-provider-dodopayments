@@ -12,16 +12,22 @@ provider "dodopayments" {
   environment = "test_mode"
 }
 
+variable "name_prefix" {
+  type        = string
+  description = "The start of the name of each object."
+  default     = "example"
+}
+
 resource "dodopayments_addon" "example" {
   currency     = "USD"
-  name         = "example-addon"
+  name         = "${var.name_prefix}-addon"
   price        = 1000
   tax_category = "digital_products"
 }
 
 resource "dodopayments_credit_entitlement" "example" {
   currency         = "USD"
-  name             = "example-credit-entitlement"
+  name             = "${var.name_prefix}-credit-entitlement"
   overage_enabled  = false
   precision        = 2
   price_per_unit   = "10.5"
@@ -31,14 +37,14 @@ resource "dodopayments_credit_entitlement" "example" {
 
 resource "dodopayments_entitlement" "example" {
   integration_config = {
-    feature_id   = "example-entitlement"
+    feature_id   = "${var.name_prefix}-entitlement"
     feature_type = "boolean"
   }
   integration_type = "feature_flag"
   metadata = {
     tier = "pro"
   }
-  name = "example-entitlement"
+  name = "${var.name_prefix}-entitlement"
 }
 
 resource "dodopayments_product" "example" {
@@ -53,7 +59,7 @@ resource "dodopayments_product" "example" {
   metadata = {
     plan = "pro"
   }
-  name = "example-product"
+  name = "${var.name_prefix}-product"
   price = {
     type                         = "recurring_price"
     currency                     = "USD"
@@ -75,28 +81,28 @@ resource "dodopayments_product_localized_price" "example" {
 
 resource "dodopayments_discount" "example" {
   amount = 100
-  name   = "example-discount"
+  name   = "${var.name_prefix}-discount"
   type   = "percentage"
 }
 
 resource "dodopayments_brand" "example" {
   description   = "Managed by Terraform"
-  name          = "example-brand"
+  name          = "${var.name_prefix}-brand"
   support_email = "support@example.com"
-  url           = "https://example.com/example-brand"
+  url           = "https://example.com/${var.name_prefix}-brand"
 }
 
 resource "dodopayments_webhook" "example" {
-  url = "https://example.com/example-webhook"
+  url = "https://example.com/${var.name_prefix}-webhook"
 }
 
 resource "dodopayments_meter" "example" {
   aggregation = {
     type = "count"
   }
-  event_name       = "example-meter"
-  measurement_unit = "example-meter"
-  name             = "example-meter"
+  event_name       = "${var.name_prefix}-meter"
+  measurement_unit = "${var.name_prefix}-meter"
+  name             = "${var.name_prefix}-meter"
 }
 
 resource "dodopayments_product_collection" "example" {
@@ -105,7 +111,7 @@ resource "dodopayments_product_collection" "example" {
       product_id = dodopayments_product.example.id
     }]
   }]
-  name = "example-product-collection"
+  name = "${var.name_prefix}-product-collection"
 }
 
 output "product_id" {
