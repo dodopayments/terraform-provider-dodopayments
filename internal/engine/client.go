@@ -59,6 +59,13 @@ func newAPIError(method, path string, e *sdk.Error) *APIError {
 
 // call sends one API request. It returns the decoded JSON body and, for an API error, the HTTP status.
 func call(ctx context.Context, c *sdk.Client, method, path string, body any) (any, int, error) {
+	// The arguments in the path are escaped, so only the value of an argument can give one of these segments.
+	segments, _, _ := strings.Cut(strings.TrimPrefix(path, "/"), "?")
+	for _, segment := range strings.Split(segments, "/") {
+		if segment == "" || segment == "." || segment == ".." {
+			return nil, 0, fmt.Errorf("the request %s /%s needs an ID that is not empty, \".\" or \"..\"", method, segments)
+		}
+	}
 	var params any
 	if body != nil {
 		b, err := json.Marshal(body)
