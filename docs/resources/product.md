@@ -180,16 +180,13 @@ today is `0` (a native `0` price, or a 100% discount). Defaults to false. Only f
 <a id="nestedatt--price--meters"></a>
 ### Nested Schema for `price.meters`
 
-Required:
-
-- `meter_id` (String)
-
 Optional:
 
 - `credit_entitlement_id` (String) Optional credit entitlement ID to link this meter to for credit-based billing. If you remove this attribute from the configuration, the API keeps the last value.
 - `description` (String) Meter description. Will ignored on Request, but will be shown in response. If you remove this attribute from the configuration, the API keeps the last value.
 - `free_threshold` (Number) If you remove this attribute from the configuration, the API keeps the last value.
 - `measurement_unit` (String) Meter measurement unit. Will ignored on Request, but will be shown in response. If you remove this attribute from the configuration, the API keeps the last value.
+- `meter_id` (String) Required when `meters` is set.
 - `meter_units_per_credit` (String) Number of meter units that equal one credit. Required when credit_entitlement_id is set. If you remove this attribute from the configuration, the API keeps the last value.
 - `name` (String) Meter name. Will ignored on Request, but will be shown in response. If you remove this attribute from the configuration, the API keeps the last value.
 - `price_per_unit` (String) The price per unit in lowest denomination. Must be greater than zero. Supports up to 5 digits before decimal point and 12 decimal places. If you remove this attribute from the configuration, the API keeps the last value.
@@ -199,14 +196,11 @@ Optional:
 <a id="nestedatt--credit_entitlements"></a>
 ### Nested Schema for `credit_entitlements`
 
-Required:
-
-- `credit_entitlement_id` (String) ID of the credit entitlement to attach.
-- `credits_amount` (String) Number of credits to grant when this product is purchased.
-
 Optional:
 
 - `auto_top_up` (Attributes) Auto top-up defaults. A new subscription copies them. Null turns auto top-up off. If you remove this attribute from the configuration, the API keeps the last value. (see [below for nested schema](#nestedatt--credit_entitlements--auto_top_up))
+- `credit_entitlement_id` (String) ID of the credit entitlement to attach. Required when `credit_entitlements` is set.
+- `credits_amount` (String) Number of credits to grant when this product is purchased. Required when `credit_entitlements` is set.
 - `currency` (String) Currency for credit-related pricing. If you remove this attribute from the configuration, the API keeps the last value.
 - `expires_after_days` (Number) Number of days after which credits expire. If you remove this attribute from the configuration, the API keeps the last value.
 - `expires_at_renewal` (Boolean) When true, the unused subscription credits expire at the next renewal or plan change, in
@@ -237,13 +231,10 @@ Read-Only:
 <a id="nestedatt--credit_entitlements--auto_top_up"></a>
 ### Nested Schema for `credit_entitlements.auto_top_up`
 
-Required:
-
-- `enabled` (Boolean) Whether a debit below the threshold starts a refill.
-
 Optional:
 
 - `credits` (String) The credits of one refill. Null uses the credits of one billing period. If you remove this attribute from the configuration, the API keeps the last value.
+- `enabled` (Boolean) Whether a debit below the threshold starts a refill. Required when `auto_top_up` is set.
 - `max_refills_per_period` (Number) The maximum number of refills in one billing period of the subscription. If you remove this attribute from the configuration, the API keeps the last value.
 - `threshold` (String) A refill starts when a debit takes the balance below this value. If you remove this attribute from the configuration, the API keeps the last value.
 
@@ -252,9 +243,9 @@ Optional:
 <a id="nestedatt--entitlements"></a>
 ### Nested Schema for `entitlements`
 
-Required:
+Optional:
 
-- `entitlement_id` (String) ID of the entitlement to attach to the product.
+- `entitlement_id` (String) ID of the entitlement to attach to the product. Required when `entitlements` is set.
 
 Read-Only:
 

@@ -4,7 +4,9 @@ package product
 
 import (
 	"github.com/dodopayments/terraform-provider-dodopayments/internal/engine"
+	"github.com/hashicorp/terraform-plugin-framework-validators/objectvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/identityschema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -106,8 +108,9 @@ var resourceSpec = &engine.ResourceSpec{
 									Computed:            true,
 								},
 								"enabled": schema.BoolAttribute{
-									MarkdownDescription: "Whether a debit below the threshold starts a refill.",
-									Required:            true,
+									MarkdownDescription: "Whether a debit below the threshold starts a refill. Required when `auto_top_up` is set.",
+									Optional:            true,
+									Computed:            true,
 								},
 								"max_refills_per_period": schema.Int64Attribute{
 									MarkdownDescription: "The maximum number of refills in one billing period of the subscription. If you remove this attribute from the configuration, the API keeps the last value.",
@@ -120,10 +123,12 @@ var resourceSpec = &engine.ResourceSpec{
 									Computed:            true,
 								},
 							},
+							Validators: []validator.Object{objectvalidator.AlsoRequires(path.MatchRelative().AtName("enabled"))},
 						},
 						"credit_entitlement_id": schema.StringAttribute{
-							MarkdownDescription: "ID of the credit entitlement to attach.",
-							Required:            true,
+							MarkdownDescription: "ID of the credit entitlement to attach. Required when `credit_entitlements` is set.",
+							Optional:            true,
+							Computed:            true,
 						},
 						"credit_entitlement_name": schema.StringAttribute{
 							MarkdownDescription: "Name of the credit entitlement.",
@@ -134,8 +139,9 @@ var resourceSpec = &engine.ResourceSpec{
 							Computed:            true,
 						},
 						"credits_amount": schema.StringAttribute{
-							MarkdownDescription: "Number of credits to grant when this product is purchased.",
-							Required:            true,
+							MarkdownDescription: "Number of credits to grant when this product is purchased. Required when `credit_entitlements` is set.",
+							Optional:            true,
+							Computed:            true,
 							CustomType:          engine.DecimalStringType{},
 						},
 						"currency": schema.StringAttribute{
@@ -230,6 +236,7 @@ var resourceSpec = &engine.ResourceSpec{
 							Computed:            true,
 						},
 					},
+					Validators: []validator.Object{objectvalidator.AlsoRequires(path.MatchRelative().AtName("credit_entitlement_id")), objectvalidator.AlsoRequires(path.MatchRelative().AtName("credits_amount"))},
 				},
 				PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()},
 			},
@@ -249,8 +256,9 @@ var resourceSpec = &engine.ResourceSpec{
 							Computed: true,
 						},
 						"entitlement_id": schema.StringAttribute{
-							MarkdownDescription: "ID of the entitlement to attach to the product.",
-							Required:            true,
+							MarkdownDescription: "ID of the entitlement to attach to the product. Required when `entitlements` is set.",
+							Optional:            true,
+							Computed:            true,
 						},
 						"id": schema.StringAttribute{
 							Computed: true,
@@ -346,6 +354,7 @@ var resourceSpec = &engine.ResourceSpec{
 							Computed: true,
 						},
 					},
+					Validators: []validator.Object{objectvalidator.AlsoRequires(path.MatchRelative().AtName("entitlement_id"))},
 				},
 				PlanModifiers: []planmodifier.List{listplanmodifier.UseStateForUnknown()},
 			},
@@ -414,7 +423,9 @@ var resourceSpec = &engine.ResourceSpec{
 									Computed:            true,
 								},
 								"meter_id": schema.StringAttribute{
-									Required: true,
+									MarkdownDescription: "Required when `meters` is set.",
+									Optional:            true,
+									Computed:            true,
 								},
 								"meter_units_per_credit": schema.StringAttribute{
 									MarkdownDescription: "Number of meter units that equal one credit. Required when credit_entitlement_id is set. If you remove this attribute from the configuration, the API keeps the last value.",
@@ -434,6 +445,7 @@ var resourceSpec = &engine.ResourceSpec{
 									CustomType:          engine.DecimalStringType{},
 								},
 							},
+							Validators: []validator.Object{objectvalidator.AlsoRequires(path.MatchRelative().AtName("meter_id"))},
 						},
 					},
 					"pay_what_you_want": schema.BoolAttribute{

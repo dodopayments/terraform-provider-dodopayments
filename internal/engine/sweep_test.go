@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -66,6 +67,19 @@ func TestSweepDeletesOnlyMarkedObjects(t *testing.T) {
 	sort.Strings(deleted)
 	if got := strings.Join(deleted, ","); got != "a,c,d" {
 		t.Errorf("deleted %q, want \"a,c,d\"", got)
+	}
+}
+
+// The SDK ignores a Retry-After of more than 60 seconds when it exchanges a workload identity token.
+func TestRateLimitMiddlewareWaitsAtMostOneMinute(t *testing.T) {
+	res, err := RateLimitMiddleware(nil, func(*http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: http.StatusTooManyRequests, Header: http.Header{"X-Ratelimit-Reset": {"60"}}}, nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, err := strconv.ParseFloat(res.Header.Get("Retry-After"), 64); err != nil || got != 60 {
+		t.Errorf("Retry-After = %q, want 60 seconds", res.Header.Get("Retry-After"))
 	}
 }
 
