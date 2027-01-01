@@ -198,6 +198,39 @@ func TestValueChangedSet(t *testing.T) {
 	}
 }
 
+// The API replaces a list item as a whole and resets each setting that the request does not contain. An unknown value
+// in the plan is such a setting, so the update must not send the list because of it.
+func TestBuildBodyIgnoresUnknownNestedValues(t *testing.T) {
+	item := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"amount": tftypes.String, "setting": tftypes.String}}
+	list := tftypes.List{ElementType: item}
+	typ := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"items": list, "name": tftypes.String}}
+	value := func(name, amount string, setting any) tftypes.Value {
+		return tftypes.NewValue(typ, map[string]tftypes.Value{
+			"name": str(name),
+			"items": tftypes.NewValue(list, []tftypes.Value{tftypes.NewValue(item, map[string]tftypes.Value{
+				"amount":  str(amount),
+				"setting": tftypes.NewValue(tftypes.String, setting),
+			})}),
+		})
+	}
+	r := &Resource{spec: &ResourceSpec{}}
+	state := value("old", "100", "from the dashboard")
+	for _, c := range []struct {
+		title, amount, want string
+	}{
+		{"another attribute changes", "100", `{"name":"new"}`},
+		{"the item changes", "200", `{"items":[{"amount":"200"}],"name":"new"}`},
+	} {
+		body, err := r.buildBody(value("new", c.amount, tftypes.UnknownValue), []string{"items", "name"}, &state)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, _ := json.Marshal(body); string(got) != c.want {
+			t.Errorf("%s: the update sends %s, want %s", c.title, got, c.want)
+		}
+	}
+}
+
 func TestApplyAliases(t *testing.T) {
 	out := map[string]any{"entitlements": []any{map[string]any{"id": "ent_1"}, map[string]any{"id": "ent_2", "entitlement_id": "ent_x"}}}
 	rules := &Rules{Aliases: map[string]string{"entitlements.entitlement_id": "id"}}
