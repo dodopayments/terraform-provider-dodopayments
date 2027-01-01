@@ -33,7 +33,7 @@ jobs:
         with:
           terraform_version: ${{ matrix.terraform }}
           terraform_wrapper: false
-      - run: go test ./internal/services/... -count=1 -v -timeout 45m -p 1 -parallel 4
+      - run: go test ./internal/services/... -count=1 -v -timeout 45m -p 1 -parallel 1
 
   complete-example:
     needs: acceptance
@@ -61,6 +61,8 @@ jobs:
           }
           EOF
           echo "TF_CLI_CONFIG_FILE=$RUNNER_TEMP/terraformrc" >> "$GITHUB_ENV"
+      - name: Mark the object names, so that the sweepers find the objects of a failed run
+        run: echo "TF_VAR_name_prefix=tf-acc-$(openssl rand -hex 4)" >> "$GITHUB_ENV"
       - name: Apply
         working-directory: examples/complete
         run: terraform apply -auto-approve -input=false
